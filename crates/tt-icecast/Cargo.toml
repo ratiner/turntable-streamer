@@ -1,0 +1,16 @@
+[package]
+name = "tt-icecast"
+description = "Icecast2 streaming for turntable-streamer: runs and supervises the GStreamer source client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tt-config.workspace = true
+tt-pipewire.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

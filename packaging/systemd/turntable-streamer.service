@@ -1,0 +1,28 @@
+# systemd *user* unit – PipeWire runs in the user session, so this must too.
+#
+# Expected layout (what the release tarball unpacks to):
+#   /opt/app/turntable-streamer/turntable-streamer   the binary
+#   /opt/app/turntable-streamer/web/                 web client (found automatically)
+#   /opt/app/turntable-streamer/data/settings.json   created on first start
+#
+#   sudo chown -R "$USER": /opt/app/turntable-streamer     # data/ must be writable
+#   install -Dm644 turntable-streamer.service ~/.config/systemd/user/turntable-streamer.service
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now turntable-streamer
+#   sudo loginctl enable-linger "$USER"   # start at boot without logging in
+
+[Unit]
+Description=Turntable Streamer (PipeWire → AirPlay / local / network)
+After=pipewire.service wireplumber.service
+Wants=pipewire.service wireplumber.service
+# Never give up restarting.
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/opt/app/turntable-streamer/turntable-streamer --listen 0.0.0.0:8080
+Environment=RUST_LOG=info
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

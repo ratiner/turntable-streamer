@@ -1,0 +1,22 @@
+[package]
+name = "turntable-streamer"
+description = "Stream a turntable to AirPlay / local / network outputs with PipeWire"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "turntable-streamer"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+clap.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tt-api.workspace = true
+tt-config.workspace = true
+tt-pipewire.workspace = true
+tt-watcher.workspace = true

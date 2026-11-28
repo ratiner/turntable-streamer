@@ -1,0 +1,17 @@
+[package]
+name = "tt-watcher"
+description = "Input watcher: detects audio on the turntable input and starts / stops pw-loopback routes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tt-config.workspace = true
+tt-icecast.workspace = true
+tt-pipewire.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

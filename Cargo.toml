@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+tt-pipewire = { path = "crates/tt-pipewire" }
+tt-config = { path = "crates/tt-config" }
+tt-icecast = { path = "crates/tt-icecast" }
+tt-watcher = { path = "crates/tt-watcher" }
+tt-api = { path = "crates/tt-api" }
+
+anyhow = "1"
+async-trait = "0.1"
+axum = "0.8"
+futures-util = { version = "0.3", default-features = false }
+clap = { version = "4", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["fs", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = "thin"
+strip = true

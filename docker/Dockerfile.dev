@@ -1,0 +1,17 @@
+# Development / build image for turntable-streamer.
+# Contains the Rust toolchain plus an aarch64 cross linker so you can build
+# binaries for a Raspberry Pi (or any arm64 board) from an x86_64 machine.
+FROM rust:1-bookworm
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      gcc-aarch64-linux-gnu libc6-dev-arm64-cross \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN rustup target add aarch64-unknown-linux-gnu \
+ && rustup component add clippy rustfmt
+
+ENV CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc \
+    CARGO_TARGET_DIR=/cargo-target
+
+WORKDIR /work
